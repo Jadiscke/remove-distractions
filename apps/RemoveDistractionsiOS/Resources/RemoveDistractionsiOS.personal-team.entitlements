@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<!--
+	  Free Apple ID / Xcode personal team path: no managed Family Controls key and no
+	  iCloud container (both commonly block personal-team signing). Use this file for
+	  local UI/sideload. Swap to RemoveDistractionsiOS.entitlements on a paid team with
+	  approved Family Controls + configured iCloud container.
+	-->
+</dict>
+</plist>

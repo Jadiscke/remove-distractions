@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<!--
+	  Family Controls is a *managed* entitlement.
+	  - Xcode personal team / free Apple ID: you can add the capability locally for UI exploration,
+	    but Apple will not grant the managed entitlement for TestFlight/App Store without the
+	    Apple Developer Program ($99/yr) and an approved Family Controls request.
+	  - Keep this key present as the scaffold target; signing may fail until the team + entitlement
+	    are configured. See docs/local-testing.md.
+	-->
+	<key>com.apple.developer.family-controls</key>
+	<true/>
+	<key>com.apple.developer.icloud-container-identifiers</key>
+	<array>
+		<string>iCloud.app.removedistractions</string>
+	</array>
+	<key>com.apple.developer.icloud-services</key>
+	<array>
+		<string>CloudDocuments</string>
+	</array>
+	<key>com.apple.developer.ubiquity-container-identifiers</key>
+	<array>
+		<string>iCloud.app.removedistractions</string>
+	</array>
+</dict>
+</plist>

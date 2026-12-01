@@ -15,7 +15,9 @@ When a focus block is active, the easy escape hatch (just reopen the app or site
 
 ## Status
 
-**Early.** The repository holds shared blocklist and schedule documents plus parsers that check them. There is no iPhone app, Mac app, runtime scheduler, or unlock flow yet.
+**Early.** Shared blocklist/schedule JSON + Node parsers are in place. A Swift package mirrors those models, and Mac/iOS SwiftUI app skeletons exist (no real blocking or hard unlock yet).
+
+Stack decisions (Mac Developer ID first, local iOS sideload for free testing, Family Controls OK to request, iCloud Drive sync): see Project store `docs/stack-choice.md` when working in the Cursor Project, and repo [`docs/local-testing.md`](docs/local-testing.md) for how to run locally.
 
 ## Shared documents
 
@@ -51,17 +53,19 @@ npm test
 
 ## Platforms
 
-| Platform | Status |
-|----------|--------|
-| iPhone   | Planned |
-| Mac      | Planned |
+| Platform | Path | Status |
+|----------|------|--------|
+| Shared models | [`Packages/RemoveDistractionsModels`](Packages/RemoveDistractionsModels) | Codable + validation aligned with schema |
+| iPhone | [`apps/RemoveDistractionsiOS`](apps/RemoveDistractionsiOS) | SwiftUI skeleton + Screen Time entitlement notes |
+| Mac | [`apps/RemoveDistractionsMac`](apps/RemoveDistractionsMac) | SwiftUI skeleton; content filter / helper later |
+| Xcode | [`apps/RemoveDistractions.xcodeproj`](apps/RemoveDistractions.xcodeproj) | Mac + iOS targets |
 
 ## Contributing / running
 
-1. Open an issue to discuss design, platform APIs (Screen Time / FamilyControls, Managed Settings, network filtering, etc.), or UX for hard unlock.
-2. Prefer small, reviewable changes once code lands.
-3. Keep the README honest — do not add fake install or API docs ahead of implementation.
-4. Run `npm test` before sending a change that touches a schema or parser.
+1. Schema / Node parsers: `npm test`
+2. Swift models: `cd Packages/RemoveDistractionsModels && swift test`
+3. Apps: open `apps/RemoveDistractions.xcodeproj`, personal-team signing for free local installs — details in [`docs/local-testing.md`](docs/local-testing.md)
+4. Prefer small, reviewable changes. Keep docs honest about entitlements and paid Developer Program limits.
 
 ## License
 
