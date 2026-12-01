@@ -1,11 +1,14 @@
 import SwiftUI
 import RemoveDistractionsModels
+import RemoveDistractionsSync
 
 @main
 struct RemoveDistractionsMacApp: App {
+    @State private var syncController = SyncController()
+
     var body: some Scene {
         WindowGroup {
-            ContentView()
+            ContentView(syncController: syncController)
         }
         .commands {
             CommandGroup(replacing: .newItem) {}
@@ -14,7 +17,8 @@ struct RemoveDistractionsMacApp: App {
 }
 
 struct ContentView: View {
-    @State private var lastManualSync: Date?
+    @Bindable var syncController: SyncController
+    @Environment(\.scenePhase) private var scenePhase
     @State private var sampleBlocklistName: String = "—"
 
     var body: some View {
@@ -28,15 +32,28 @@ struct ContentView: View {
                 Text("Shared models: \(sampleBlocklistName)")
                 Text("Sync: iCloud Drive (auto ≥ once/day + manual). No custom server.")
                     .foregroundStyle(.secondary)
-                if let lastManualSync {
-                    Text("Last manual sync: \(lastManualSync.formatted())")
+                Text("Backend: \(syncController.backendLabel)")
+                    .foregroundStyle(.secondary)
+                if let last = syncController.state.lastSuccessfulSync {
+                    Text("Last sync: \(last.formatted())")
                         .foregroundStyle(.secondary)
+                }
+                if let error = syncController.state.lastErrorDescription {
+                    Text("Last error: \(error)")
+                        .foregroundStyle(.red)
                 }
             }
 
-            Button("Sync Now") {
-                lastManualSync = Date()
+            Button {
+                Task { await syncController.syncNow() }
+            } label: {
+                if syncController.isSyncing {
+                    Text("Syncing…")
+                } else {
+                    Text("Sync Now")
+                }
             }
+            .disabled(syncController.isSyncing)
             .keyboardShortcut("r", modifiers: [.command])
 
             Text(macPlaceholderNotes)
@@ -48,6 +65,11 @@ struct ContentView: View {
         .frame(minWidth: 480, minHeight: 320)
         .task {
             sampleBlocklistName = loadBundledSampleName()
+            await syncController.syncIfDue()
+        }
+        .onChange(of: scenePhase) { _, phase in
+            guard phase == .active else { return }
+            Task { await syncController.syncIfDue() }
         }
     }
 
@@ -57,11 +79,11 @@ struct ContentView: View {
         • Network Extension content filter (NEFilterDataProvider) for domain blocking
         • App-blocking helper for bundleIds.macos while a schedule is active
         • Developer ID + notarized direct download for testing distribution
+        • BG / NSBackgroundActivityScheduler for sync while suspended (TODO)
         """
     }
 
     private func loadBundledSampleName() -> String {
-        // Apps will load JSON from iCloud Drive; this only proves the package link.
         let sample = BlocklistDocument(
             id: "workday",
             name: "Workday",

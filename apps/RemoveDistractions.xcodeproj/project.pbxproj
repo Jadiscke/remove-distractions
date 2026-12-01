@@ -11,6 +11,8 @@
 		A10000000000000000000023 /* RemoveDistractionsiOSApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000023F /* RemoveDistractionsiOSApp.swift */; };
 		A10000000000000000000083 /* RemoveDistractionsModels in Frameworks */ = {isa = PBXBuildFile; productRef = A10000000000000000000081 /* RemoveDistractionsModels */; };
 		A10000000000000000000084 /* RemoveDistractionsModels in Frameworks */ = {isa = PBXBuildFile; productRef = A10000000000000000000082 /* RemoveDistractionsModels */; };
+		A10000000000000000000088 /* RemoveDistractionsSync in Frameworks */ = {isa = PBXBuildFile; productRef = A10000000000000000000086 /* RemoveDistractionsSync */; };
+		A10000000000000000000089 /* RemoveDistractionsSync in Frameworks */ = {isa = PBXBuildFile; productRef = A10000000000000000000087 /* RemoveDistractionsSync */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -32,6 +34,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				A10000000000000000000083 /* RemoveDistractionsModels in Frameworks */,
+				A10000000000000000000088 /* RemoveDistractionsSync in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -40,6 +43,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				A10000000000000000000084 /* RemoveDistractionsModels in Frameworks */,
+				A10000000000000000000089 /* RemoveDistractionsSync in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -144,6 +148,7 @@
 			name = RemoveDistractionsMac;
 			packageProductDependencies = (
 				A10000000000000000000081 /* RemoveDistractionsModels */,
+				A10000000000000000000086 /* RemoveDistractionsSync */,
 			);
 			productName = RemoveDistractionsMac;
 			productReference = A10000000000000000000016 /* RemoveDistractionsMac.app */;
@@ -164,6 +169,7 @@
 			name = RemoveDistractionsiOS;
 			packageProductDependencies = (
 				A10000000000000000000082 /* RemoveDistractionsModels */,
+				A10000000000000000000087 /* RemoveDistractionsSync */,
 			);
 			productName = RemoveDistractionsiOS;
 			productReference = A10000000000000000000027 /* RemoveDistractionsiOS.app */;
@@ -190,6 +196,7 @@
 			mainGroup = A10000000000000000000002;
 			packageReferences = (
 				A10000000000000000000080 /* XCLocalSwiftPackageReference "../Packages/RemoveDistractionsModels" */,
+				A10000000000000000000085 /* XCLocalSwiftPackageReference "../Packages/RemoveDistractionsSync" */,
 			);
 			productRefGroup = A10000000000000000000003 /* Products */;
 			projectDirPath = "";
@@ -399,6 +406,10 @@
 			isa = XCLocalSwiftPackageReference;
 			relativePath = ../Packages/RemoveDistractionsModels;
 		};
+		A10000000000000000000085 /* XCLocalSwiftPackageReference "../Packages/RemoveDistractionsSync" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = ../Packages/RemoveDistractionsSync;
+		};
 /* End XCLocalSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
@@ -411,6 +422,16 @@
 			isa = XCSwiftPackageProductDependency;
 			package = A10000000000000000000080 /* XCLocalSwiftPackageReference "../Packages/RemoveDistractionsModels" */;
 			productName = RemoveDistractionsModels;
+		};
+		A10000000000000000000086 /* RemoveDistractionsSync */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = A10000000000000000000085 /* XCLocalSwiftPackageReference "../Packages/RemoveDistractionsSync" */;
+			productName = RemoveDistractionsSync;
+		};
+		A10000000000000000000087 /* RemoveDistractionsSync */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = A10000000000000000000085 /* XCLocalSwiftPackageReference "../Packages/RemoveDistractionsSync" */;
+			productName = RemoveDistractionsSync;
 		};
 /* End XCSwiftPackageProductDependency section */
 	};

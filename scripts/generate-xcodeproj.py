@@ -58,6 +58,11 @@ IDS = {
     "ios_package_dep": "A10000000000000000000082",
     "mac_product_dep": "A10000000000000000000083",
     "ios_product_dep": "A10000000000000000000084",
+    "sync_package_ref": "A10000000000000000000085",
+    "mac_sync_package_dep": "A10000000000000000000086",
+    "ios_sync_package_dep": "A10000000000000000000087",
+    "mac_sync_product_dep": "A10000000000000000000088",
+    "ios_sync_product_dep": "A10000000000000000000089",
 }
 
 
@@ -76,6 +81,8 @@ def build() -> str:
 		{i['ios_app']} /* RemoveDistractionsiOSApp.swift in Sources */ = {{isa = PBXBuildFile; fileRef = {i['ios_app']}F /* RemoveDistractionsiOSApp.swift */; }};
 		{i['mac_product_dep']} /* RemoveDistractionsModels in Frameworks */ = {{isa = PBXBuildFile; productRef = {i['mac_package_dep']} /* RemoveDistractionsModels */; }};
 		{i['ios_product_dep']} /* RemoveDistractionsModels in Frameworks */ = {{isa = PBXBuildFile; productRef = {i['ios_package_dep']} /* RemoveDistractionsModels */; }};
+		{i['mac_sync_product_dep']} /* RemoveDistractionsSync in Frameworks */ = {{isa = PBXBuildFile; productRef = {i['mac_sync_package_dep']} /* RemoveDistractionsSync */; }};
+		{i['ios_sync_product_dep']} /* RemoveDistractionsSync in Frameworks */ = {{isa = PBXBuildFile; productRef = {i['ios_sync_package_dep']} /* RemoveDistractionsSync */; }};
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -97,6 +104,7 @@ def build() -> str:
 			buildActionMask = 2147483647;
 			files = (
 				{i['mac_product_dep']} /* RemoveDistractionsModels in Frameworks */,
+				{i['mac_sync_product_dep']} /* RemoveDistractionsSync in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		}};
@@ -105,6 +113,7 @@ def build() -> str:
 			buildActionMask = 2147483647;
 			files = (
 				{i['ios_product_dep']} /* RemoveDistractionsModels in Frameworks */,
+				{i['ios_sync_product_dep']} /* RemoveDistractionsSync in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		}};
@@ -209,6 +218,7 @@ def build() -> str:
 			name = RemoveDistractionsMac;
 			packageProductDependencies = (
 				{i['mac_package_dep']} /* RemoveDistractionsModels */,
+				{i['mac_sync_package_dep']} /* RemoveDistractionsSync */,
 			);
 			productName = RemoveDistractionsMac;
 			productReference = {i['mac_product']} /* RemoveDistractionsMac.app */;
@@ -229,6 +239,7 @@ def build() -> str:
 			name = RemoveDistractionsiOS;
 			packageProductDependencies = (
 				{i['ios_package_dep']} /* RemoveDistractionsModels */,
+				{i['ios_sync_package_dep']} /* RemoveDistractionsSync */,
 			);
 			productName = RemoveDistractionsiOS;
 			productReference = {i['ios_product']} /* RemoveDistractionsiOS.app */;
@@ -255,6 +266,7 @@ def build() -> str:
 			mainGroup = {i['root']};
 			packageReferences = (
 				{i['package_ref']} /* XCLocalSwiftPackageReference "../Packages/RemoveDistractionsModels" */,
+				{i['sync_package_ref']} /* XCLocalSwiftPackageReference "../Packages/RemoveDistractionsSync" */,
 			);
 			productRefGroup = {i['products']} /* Products */;
 			projectDirPath = "";
@@ -464,6 +476,10 @@ def build() -> str:
 			isa = XCLocalSwiftPackageReference;
 			relativePath = ../Packages/RemoveDistractionsModels;
 		}};
+		{i['sync_package_ref']} /* XCLocalSwiftPackageReference "../Packages/RemoveDistractionsSync" */ = {{
+			isa = XCLocalSwiftPackageReference;
+			relativePath = ../Packages/RemoveDistractionsSync;
+		}};
 /* End XCLocalSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
@@ -476,6 +492,16 @@ def build() -> str:
 			isa = XCSwiftPackageProductDependency;
 			package = {i['package_ref']} /* XCLocalSwiftPackageReference "../Packages/RemoveDistractionsModels" */;
 			productName = RemoveDistractionsModels;
+		}};
+		{i['mac_sync_package_dep']} /* RemoveDistractionsSync */ = {{
+			isa = XCSwiftPackageProductDependency;
+			package = {i['sync_package_ref']} /* XCLocalSwiftPackageReference "../Packages/RemoveDistractionsSync" */;
+			productName = RemoveDistractionsSync;
+		}};
+		{i['ios_sync_package_dep']} /* RemoveDistractionsSync */ = {{
+			isa = XCSwiftPackageProductDependency;
+			package = {i['sync_package_ref']} /* XCLocalSwiftPackageReference "../Packages/RemoveDistractionsSync" */;
+			productName = RemoveDistractionsSync;
 		}};
 /* End XCSwiftPackageProductDependency section */
 	}};
