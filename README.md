@@ -15,7 +15,7 @@ When a focus block is active, the easy escape hatch (just reopen the app or site
 
 ## Status
 
-**Early.** Shared blocklist/schedule/hard-unlock JSON + Node parsers are in place. Swift packages cover models and an iCloud Drive sync shell. Mac/iOS SwiftUI apps wire daily + manual sync (blocking and unlock UI still later).
+**Early.** Shared blocklist/schedule/hard-unlock JSON + Node parsers are in place. Swift packages cover models and an iCloud Drive sync shell. Mac/iOS SwiftUI apps wire daily + manual sync. Content-filter and Screen Time shield **stubs** exist (no real enforcement yet).
 
 Stack decisions (Mac Developer ID first, local iOS sideload for free testing, Family Controls OK to request, iCloud Drive sync): see Project store `docs/stack-choice.md` when working in the Cursor Project, [`docs/local-testing.md`](docs/local-testing.md) for local runs, and [`docs/sync.md`](docs/sync.md) for sync layout.
 
@@ -68,9 +68,9 @@ npm test
 |----------|------|--------|
 | Shared models | [`Packages/RemoveDistractionsModels`](Packages/RemoveDistractionsModels) | Codable + validation aligned with schema |
 | Sync shell | [`Packages/RemoveDistractionsSync`](Packages/RemoveDistractionsSync) | iCloud Drive / local fallback JSON store |
-| iPhone | [`apps/RemoveDistractionsiOS`](apps/RemoveDistractionsiOS) | SwiftUI skeleton + Screen Time entitlement notes |
-| Mac | [`apps/RemoveDistractionsMac`](apps/RemoveDistractionsMac) | SwiftUI skeleton; content filter / helper later |
-| Xcode | [`apps/RemoveDistractions.xcodeproj`](apps/RemoveDistractions.xcodeproj) | Mac + iOS targets |
+| iPhone | [`apps/RemoveDistractionsiOS`](apps/RemoveDistractionsiOS) | SwiftUI + Shield Configuration/Action stubs; Family Controls placeholder |
+| Mac | [`apps/RemoveDistractionsMac`](apps/RemoveDistractionsMac) | SwiftUI + content-filter system extension stub + block page; app helper later |
+| Xcode | [`apps/RemoveDistractions.xcodeproj`](apps/RemoveDistractions.xcodeproj) | Mac + iOS hosts + ContentFilter / shield targets |
 
 ## Contributing / running
 

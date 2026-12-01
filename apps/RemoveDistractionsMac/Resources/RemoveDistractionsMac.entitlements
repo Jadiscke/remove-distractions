@@ -15,10 +15,12 @@
 	<array>
 		<string>iCloud.app.removedistractions</string>
 	</array>
-	<!--
-	  Later: Network Extension content filter system extension needs additional
-	  entitlements (com.apple.developer.networking.networkextension) and a
-	  separate extension target. Not enabled in this scaffold.
-	-->
+	<!-- Host app installs / activates the content-filter system extension (Developer ID path). -->
+	<key>com.apple.developer.system-extension.install</key>
+	<true/>
+	<key>com.apple.developer.networking.networkextension</key>
+	<array>
+		<string>content-filter-provider-systemextension</string>
+	</array>
 </dict>
 </plist>

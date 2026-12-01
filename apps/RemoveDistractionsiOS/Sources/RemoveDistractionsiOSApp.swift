@@ -27,7 +27,7 @@ struct ContentView: View {
         NavigationStack {
             Form {
                 Section("Remove Distractions") {
-                    Text("iOS scaffold — ManagedSettings / DeviceActivity / shields land later.")
+                    Text("iOS scaffold — shield extension stubs present; ManagedSettings enforcement later.")
                         .foregroundStyle(.secondary)
                     Text("Shared models sample: \(sampleScheduleName)")
                 }
@@ -72,7 +72,6 @@ struct ContentView: View {
         }
         .task {
             sampleScheduleName = loadBundledSampleName()
-            // TODO: SyncController.registerBackgroundTasks() / BGAppRefreshTask for opportunistic daily sync.
             await syncController.syncIfDue()
         }
         .onChange(of: scenePhase) { _, phase in
@@ -83,10 +82,11 @@ struct ContentView: View {
 
     private var screenTimeNotes: String {
         """
-        Capability placeholders:
-        • Family Controls (request managed entitlement before TestFlight/App Store)
-        • Managed Settings / Device Activity / Shield extensions — not wired yet
-        Local personal-team installs can explore UI; full Family Controls distribution needs the paid Apple Developer Program. See docs/local-testing.md.
+        Stub targets:
+        • ShieldConfigurationExtension — branded shield + Unlock…
+        • ShieldActionExtension — Unlock defers (challenge-in-shield later)
+        • Family Controls / Managed Settings / Device Activity — auth placeholder only
+        Personal-team Debug omits managed Family Controls keys. Paid team + Apple approval needed for TestFlight/App Store. See docs/local-testing.md.
         """
     }
 

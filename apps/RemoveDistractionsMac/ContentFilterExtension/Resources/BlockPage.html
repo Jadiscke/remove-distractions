@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Remove Distractions</title>
+  <style>
+    :root {
+      --bg: #0f1419;
+      --fg: #f4f1ea;
+      --muted: #9aa3ad;
+      --accent: #3d8bfd;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      font-family: "SF Pro Text", "Helvetica Neue", sans-serif;
+      background:
+        radial-gradient(ellipse at top, #1b2733 0%, transparent 55%),
+        linear-gradient(160deg, #0f1419, #162029 70%);
+      color: var(--fg);
+    }
+    main {
+      max-width: 28rem;
+      padding: 2rem;
+      text-align: center;
+    }
+    h1 {
+      font-size: 1.75rem;
+      font-weight: 650;
+      letter-spacing: -0.02em;
+      margin: 0 0 0.75rem;
+    }
+    p {
+      margin: 0 0 1.5rem;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+    a.cta {
+      display: inline-block;
+      padding: 0.7rem 1.2rem;
+      border-radius: 0.55rem;
+      background: var(--accent);
+      color: white;
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .note {
+      margin-top: 1.25rem;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Remove Distractions</h1>
+    <p>This site is blocked while a focus schedule is active. Unlock is available as a deliberate challenge — not a free pass.</p>
+    <!-- Placeholder deep link; host app URL scheme / unlock route lands later. -->
+    <a class="cta" href="removedistractions://unlock">Unlock…</a>
+    <p class="note">Placeholder block page. Content filter enforcement is not wired yet.</p>
+  </main>
+</body>
+</html>

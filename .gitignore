@@ -5,4 +5,5 @@ Packages/RemoveDistractionsSync/.build/
 *.xcuserstate
 xcuserdata/
 DerivedData/
+apps/build/
 *.xcresult

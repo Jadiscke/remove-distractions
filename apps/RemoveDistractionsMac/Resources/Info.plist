@@ -24,5 +24,8 @@
 	<string>14.0</string>
 	<key>LSApplicationCategoryType</key>
 	<string>public.app-category.productivity</string>
+	<key>NSSystemExtensionUsageDescription</key>
+	<string>Remove Distractions installs a content filter to block chosen websites during your focus windows.</string>
 </dict>
 </plist>
+

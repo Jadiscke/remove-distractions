@@ -8,15 +8,76 @@
 
 /* Begin PBXBuildFile section */
 		A10000000000000000000013 /* RemoveDistractionsMacApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000013F /* RemoveDistractionsMacApp.swift */; };
+		A10000000000000000000018 /* ContentFilterInstaller.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000018F /* ContentFilterInstaller.swift */; };
 		A10000000000000000000023 /* RemoveDistractionsiOSApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000023F /* RemoveDistractionsiOSApp.swift */; };
 		A10000000000000000000083 /* RemoveDistractionsModels in Frameworks */ = {isa = PBXBuildFile; productRef = A10000000000000000000081 /* RemoveDistractionsModels */; };
 		A10000000000000000000084 /* RemoveDistractionsModels in Frameworks */ = {isa = PBXBuildFile; productRef = A10000000000000000000082 /* RemoveDistractionsModels */; };
 		A10000000000000000000088 /* RemoveDistractionsSync in Frameworks */ = {isa = PBXBuildFile; productRef = A10000000000000000000086 /* RemoveDistractionsSync */; };
 		A10000000000000000000089 /* RemoveDistractionsSync in Frameworks */ = {isa = PBXBuildFile; productRef = A10000000000000000000087 /* RemoveDistractionsSync */; };
+		A10000000000000000000103 /* main.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000103F /* main.swift */; };
+		A10000000000000000000104 /* FilterDataProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000104F /* FilterDataProvider.swift */; };
+		A10000000000000000000105 /* BlockPage.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000105F /* BlockPage.swift */; };
+		A10000000000000000000109 /* BlockPage.html in Resources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000109F /* BlockPage.html */; };
+		A10000000000000000000142 /* ContentFilter.systemextension in Embed System Extensions */ = {isa = PBXBuildFile; fileRef = A10000000000000000000110 /* ContentFilter.systemextension */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		A10000000000000000000203 /* ShieldConfigurationExtension.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000203F /* ShieldConfigurationExtension.swift */; };
+		A10000000000000000000303 /* ShieldActionExtension.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000303F /* ShieldActionExtension.swift */; };
+		A10000000000000000000232 /* ShieldConfiguration.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = A10000000000000000000207 /* ShieldConfiguration.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		A10000000000000000000332 /* ShieldAction.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = A10000000000000000000307 /* ShieldAction.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 /* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		A10000000000000000000140 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = A10000000000000000000001 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = A10000000000000000000120;
+			remoteInfo = ContentFilter;
+		};
+		A10000000000000000000230 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = A10000000000000000000001 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = A10000000000000000000210;
+			remoteInfo = ShieldConfiguration;
+		};
+		A10000000000000000000330 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = A10000000000000000000001 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = A10000000000000000000310;
+			remoteInfo = ShieldAction;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		A10000000000000000000034 /* Embed System Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "$(CONTENTS_FOLDER_PATH)/Library/SystemExtensions";
+			dstSubfolderSpec = 16;
+			files = (
+				A10000000000000000000142 /* ContentFilter.systemextension in Embed System Extensions */,
+			);
+			name = "Embed System Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A10000000000000000000044 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				A10000000000000000000232 /* ShieldConfiguration.appex in Embed Foundation Extensions */,
+				A10000000000000000000332 /* ShieldAction.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
 		A10000000000000000000013F /* RemoveDistractionsMacApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RemoveDistractionsMacApp.swift; sourceTree = "<group>"; };
+		A10000000000000000000018F /* ContentFilterInstaller.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentFilterInstaller.swift; sourceTree = "<group>"; };
 		A10000000000000000000023F /* RemoveDistractionsiOSApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RemoveDistractionsiOSApp.swift; sourceTree = "<group>"; };
 		A10000000000000000000014 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		A10000000000000000000024 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
@@ -26,6 +87,24 @@
 		A10000000000000000000026 /* RemoveDistractionsiOS.personal-team.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = "RemoveDistractionsiOS.personal-team.entitlements"; sourceTree = "<group>"; };
 		A10000000000000000000016 /* RemoveDistractionsMac.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = RemoveDistractionsMac.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		A10000000000000000000027 /* RemoveDistractionsiOS.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = RemoveDistractionsiOS.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		A10000000000000000000103F /* main.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = main.swift; sourceTree = "<group>"; };
+		A10000000000000000000104F /* FilterDataProvider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FilterDataProvider.swift; sourceTree = "<group>"; };
+		A10000000000000000000105F /* BlockPage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BlockPage.swift; sourceTree = "<group>"; };
+		A10000000000000000000106 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		A10000000000000000000107 /* ContentFilter.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = ContentFilter.entitlements; sourceTree = "<group>"; };
+		A10000000000000000000108 /* ContentFilter.personal-team.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = "ContentFilter.personal-team.entitlements"; sourceTree = "<group>"; };
+		A10000000000000000000109F /* BlockPage.html */ = {isa = PBXFileReference; lastKnownFileType = text.html; path = BlockPage.html; sourceTree = "<group>"; };
+		A10000000000000000000110 /* ContentFilter.systemextension */ = {isa = PBXFileReference; explicitFileType = "wrapper.system-extension"; includeInIndex = 0; path = ContentFilter.systemextension; sourceTree = BUILT_PRODUCTS_DIR; };
+		A10000000000000000000203F /* ShieldConfigurationExtension.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShieldConfigurationExtension.swift; sourceTree = "<group>"; };
+		A10000000000000000000204 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		A10000000000000000000205 /* ShieldConfiguration.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = ShieldConfiguration.entitlements; sourceTree = "<group>"; };
+		A10000000000000000000206 /* ShieldConfiguration.personal-team.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = "ShieldConfiguration.personal-team.entitlements"; sourceTree = "<group>"; };
+		A10000000000000000000207 /* ShieldConfiguration.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = ShieldConfiguration.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		A10000000000000000000303F /* ShieldActionExtension.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShieldActionExtension.swift; sourceTree = "<group>"; };
+		A10000000000000000000304 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		A10000000000000000000305 /* ShieldAction.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = ShieldAction.entitlements; sourceTree = "<group>"; };
+		A10000000000000000000306 /* ShieldAction.personal-team.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = "ShieldAction.personal-team.entitlements"; sourceTree = "<group>"; };
+		A10000000000000000000307 /* ShieldAction.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = ShieldAction.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -47,6 +126,27 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		A10000000000000000000123 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A10000000000000000000213 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A10000000000000000000313 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
@@ -65,6 +165,9 @@
 			children = (
 				A10000000000000000000016 /* RemoveDistractionsMac.app */,
 				A10000000000000000000027 /* RemoveDistractionsiOS.app */,
+				A10000000000000000000110 /* ContentFilter.systemextension */,
+				A10000000000000000000207 /* ShieldConfiguration.appex */,
+				A10000000000000000000307 /* ShieldAction.appex */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -81,6 +184,7 @@
 			children = (
 				A10000000000000000000011 /* Sources */,
 				A10000000000000000000012 /* Resources */,
+				A10000000000000000000100 /* ContentFilterExtension */,
 			);
 			path = RemoveDistractionsMac;
 			sourceTree = "<group>";
@@ -89,6 +193,7 @@
 			isa = PBXGroup;
 			children = (
 				A10000000000000000000013F /* RemoveDistractionsMacApp.swift */,
+				A10000000000000000000018F /* ContentFilterInstaller.swift */,
 			);
 			path = Sources;
 			sourceTree = "<group>";
@@ -103,11 +208,43 @@
 			path = Resources;
 			sourceTree = "<group>";
 		};
+		A10000000000000000000100 /* ContentFilterExtension */ = {
+			isa = PBXGroup;
+			children = (
+				A10000000000000000000101 /* Sources */,
+				A10000000000000000000102 /* Resources */,
+			);
+			path = ContentFilterExtension;
+			sourceTree = "<group>";
+		};
+		A10000000000000000000101 /* Sources */ = {
+			isa = PBXGroup;
+			children = (
+				A10000000000000000000103F /* main.swift */,
+				A10000000000000000000104F /* FilterDataProvider.swift */,
+				A10000000000000000000105F /* BlockPage.swift */,
+			);
+			path = Sources;
+			sourceTree = "<group>";
+		};
+		A10000000000000000000102 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				A10000000000000000000106 /* Info.plist */,
+				A10000000000000000000107 /* ContentFilter.entitlements */,
+				A10000000000000000000108 /* ContentFilter.personal-team.entitlements */,
+				A10000000000000000000109F /* BlockPage.html */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
 		A10000000000000000000020 /* RemoveDistractionsiOS */ = {
 			isa = PBXGroup;
 			children = (
 				A10000000000000000000021 /* Sources */,
 				A10000000000000000000022 /* Resources */,
+				A10000000000000000000200 /* ShieldConfigurationExtension */,
+				A10000000000000000000300 /* ShieldActionExtension */,
 			);
 			path = RemoveDistractionsiOS;
 			sourceTree = "<group>";
@@ -130,6 +267,60 @@
 			path = Resources;
 			sourceTree = "<group>";
 		};
+		A10000000000000000000200 /* ShieldConfigurationExtension */ = {
+			isa = PBXGroup;
+			children = (
+				A10000000000000000000201 /* Sources */,
+				A10000000000000000000202 /* Resources */,
+			);
+			path = ShieldConfigurationExtension;
+			sourceTree = "<group>";
+		};
+		A10000000000000000000201 /* Sources */ = {
+			isa = PBXGroup;
+			children = (
+				A10000000000000000000203F /* ShieldConfigurationExtension.swift */,
+			);
+			path = Sources;
+			sourceTree = "<group>";
+		};
+		A10000000000000000000202 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				A10000000000000000000204 /* Info.plist */,
+				A10000000000000000000205 /* ShieldConfiguration.entitlements */,
+				A10000000000000000000206 /* ShieldConfiguration.personal-team.entitlements */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		A10000000000000000000300 /* ShieldActionExtension */ = {
+			isa = PBXGroup;
+			children = (
+				A10000000000000000000301 /* Sources */,
+				A10000000000000000000302 /* Resources */,
+			);
+			path = ShieldActionExtension;
+			sourceTree = "<group>";
+		};
+		A10000000000000000000301 /* Sources */ = {
+			isa = PBXGroup;
+			children = (
+				A10000000000000000000303F /* ShieldActionExtension.swift */,
+			);
+			path = Sources;
+			sourceTree = "<group>";
+		};
+		A10000000000000000000302 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				A10000000000000000000304 /* Info.plist */,
+				A10000000000000000000305 /* ShieldAction.entitlements */,
+				A10000000000000000000306 /* ShieldAction.personal-team.entitlements */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
@@ -140,10 +331,12 @@
 				A10000000000000000000031 /* Sources */,
 				A10000000000000000000033 /* Frameworks */,
 				A10000000000000000000032 /* Resources */,
+				A10000000000000000000034 /* Embed System Extensions */,
 			);
 			buildRules = (
 			);
 			dependencies = (
+				A10000000000000000000141 /* PBXTargetDependency */,
 			);
 			name = RemoveDistractionsMac;
 			packageProductDependencies = (
@@ -161,10 +354,13 @@
 				A10000000000000000000041 /* Sources */,
 				A10000000000000000000043 /* Frameworks */,
 				A10000000000000000000042 /* Resources */,
+				A10000000000000000000044 /* Embed Foundation Extensions */,
 			);
 			buildRules = (
 			);
 			dependencies = (
+				A10000000000000000000231 /* PBXTargetDependency */,
+				A10000000000000000000331 /* PBXTargetDependency */,
 			);
 			name = RemoveDistractionsiOS;
 			packageProductDependencies = (
@@ -175,6 +371,57 @@
 			productReference = A10000000000000000000027 /* RemoveDistractionsiOS.app */;
 			productType = "com.apple.product-type.application";
 		};
+		A10000000000000000000120 /* ContentFilter */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = A10000000000000000000130 /* Build configuration list for PBXNativeTarget "ContentFilter" */;
+			buildPhases = (
+				A10000000000000000000121 /* Sources */,
+				A10000000000000000000123 /* Frameworks */,
+				A10000000000000000000122 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = ContentFilter;
+			productName = ContentFilter;
+			productReference = A10000000000000000000110 /* ContentFilter.systemextension */;
+			productType = "com.apple.product-type.system-extension";
+		};
+		A10000000000000000000210 /* ShieldConfiguration */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = A10000000000000000000220 /* Build configuration list for PBXNativeTarget "ShieldConfiguration" */;
+			buildPhases = (
+				A10000000000000000000211 /* Sources */,
+				A10000000000000000000213 /* Frameworks */,
+				A10000000000000000000212 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = ShieldConfiguration;
+			productName = ShieldConfiguration;
+			productReference = A10000000000000000000207 /* ShieldConfiguration.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+		A10000000000000000000310 /* ShieldAction */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = A10000000000000000000320 /* Build configuration list for PBXNativeTarget "ShieldAction" */;
+			buildPhases = (
+				A10000000000000000000311 /* Sources */,
+				A10000000000000000000313 /* Frameworks */,
+				A10000000000000000000312 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = ShieldAction;
+			productName = ShieldAction;
+			productReference = A10000000000000000000307 /* ShieldAction.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
@@ -184,6 +431,23 @@
 				BuildIndependentTargetsInParallel = 1;
 				LastSwiftUpdateCheck = 1600;
 				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					A10000000000000000000030 = {
+						CreatedOnToolsVersion = 16.0;
+					};
+					A10000000000000000000040 = {
+						CreatedOnToolsVersion = 16.0;
+					};
+					A10000000000000000000120 = {
+						CreatedOnToolsVersion = 16.0;
+					};
+					A10000000000000000000210 = {
+						CreatedOnToolsVersion = 16.0;
+					};
+					A10000000000000000000310 = {
+						CreatedOnToolsVersion = 16.0;
+					};
+				};
 			};
 			buildConfigurationList = A10000000000000000000070 /* Build configuration list for PBXProject "RemoveDistractions" */;
 			compatibilityVersion = "Xcode 14.0";
@@ -204,6 +468,9 @@
 			targets = (
 				A10000000000000000000030 /* RemoveDistractionsMac */,
 				A10000000000000000000040 /* RemoveDistractionsiOS */,
+				A10000000000000000000120 /* ContentFilter */,
+				A10000000000000000000210 /* ShieldConfiguration */,
+				A10000000000000000000310 /* ShieldAction */,
 			);
 		};
 /* End PBXProject section */
@@ -223,6 +490,28 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		A10000000000000000000122 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A10000000000000000000109 /* BlockPage.html in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A10000000000000000000212 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A10000000000000000000312 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
@@ -231,6 +520,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				A10000000000000000000013 /* RemoveDistractionsMacApp.swift in Sources */,
+				A10000000000000000000018 /* ContentFilterInstaller.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -242,7 +532,51 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		A10000000000000000000121 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A10000000000000000000103 /* main.swift in Sources */,
+				A10000000000000000000104 /* FilterDataProvider.swift in Sources */,
+				A10000000000000000000105 /* BlockPage.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A10000000000000000000211 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A10000000000000000000203 /* ShieldConfigurationExtension.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A10000000000000000000311 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A10000000000000000000303 /* ShieldActionExtension.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		A10000000000000000000141 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = A10000000000000000000120 /* ContentFilter */;
+			targetProxy = A10000000000000000000140 /* PBXContainerItemProxy */;
+		};
+		A10000000000000000000231 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = A10000000000000000000210 /* ShieldConfiguration */;
+			targetProxy = A10000000000000000000230 /* PBXContainerItemProxy */;
+		};
+		A10000000000000000000331 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = A10000000000000000000310 /* ShieldAction */;
+			targetProxy = A10000000000000000000330 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
 		A10000000000000000000071 /* Debug */ = {
@@ -287,7 +621,7 @@
 				);
 				MACOSX_DEPLOYMENT_TARGET = 14.0;
 				MARKETING_VERSION = 0.1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = app.removedistractions.mac;
+				PRODUCT_BUNDLE_IDENTIFIER = app.removedistracted.mac;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = macosx;
 				SWIFT_EMIT_LOC_STRINGS = YES;
@@ -311,7 +645,7 @@
 				);
 				MACOSX_DEPLOYMENT_TARGET = 14.0;
 				MARKETING_VERSION = 0.1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = app.removedistractions.mac;
+				PRODUCT_BUNDLE_IDENTIFIER = app.removedistracted.mac;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = macosx;
 				SWIFT_EMIT_LOC_STRINGS = YES;
@@ -333,7 +667,7 @@
 					"@executable_path/Frameworks",
 				);
 				MARKETING_VERSION = 0.1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = app.removedistractions.ios;
+				PRODUCT_BUNDLE_IDENTIFIER = app.removedistracted.ios;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = iphoneos;
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
@@ -358,11 +692,159 @@
 					"@executable_path/Frameworks",
 				);
 				MARKETING_VERSION = 0.1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = app.removedistractions.ios;
+				PRODUCT_BUNDLE_IDENTIFIER = app.removedistracted.ios;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = iphoneos;
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
 				SUPPORTS_MACCATALYST = NO;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		A10000000000000000000131 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = "RemoveDistractionsMac/ContentFilterExtension/Resources/ContentFilter.personal-team.entitlements";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_HARDENED_RUNTIME = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = RemoveDistractionsMac/ContentFilterExtension/Resources/Info.plist;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MARKETING_VERSION = 0.1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = app.removedistracted.mac.contentfilter;
+				PRODUCT_NAME = ContentFilter;
+				SDKROOT = macosx;
+				SKIP_INSTALL = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		A10000000000000000000132 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = RemoveDistractionsMac/ContentFilterExtension/Resources/ContentFilter.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_HARDENED_RUNTIME = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = RemoveDistractionsMac/ContentFilterExtension/Resources/Info.plist;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MARKETING_VERSION = 0.1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = app.removedistracted.mac.contentfilter;
+				PRODUCT_NAME = ContentFilter;
+				SDKROOT = macosx;
+				SKIP_INSTALL = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		A10000000000000000000221 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_ENTITLEMENTS = "RemoveDistractionsiOS/ShieldConfigurationExtension/Resources/ShieldConfiguration.personal-team.entitlements";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = RemoveDistractionsiOS/ShieldConfigurationExtension/Resources/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 0.1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = app.removedistracted.ios.shieldconfiguration;
+				PRODUCT_NAME = ShieldConfiguration;
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		A10000000000000000000222 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_ENTITLEMENTS = RemoveDistractionsiOS/ShieldConfigurationExtension/Resources/ShieldConfiguration.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = RemoveDistractionsiOS/ShieldConfigurationExtension/Resources/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 0.1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = app.removedistracted.ios.shieldconfiguration;
+				PRODUCT_NAME = ShieldConfiguration;
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		A10000000000000000000321 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_ENTITLEMENTS = "RemoveDistractionsiOS/ShieldActionExtension/Resources/ShieldAction.personal-team.entitlements";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = RemoveDistractionsiOS/ShieldActionExtension/Resources/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 0.1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = app.removedistracted.ios.shieldaction;
+				PRODUCT_NAME = ShieldAction;
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		A10000000000000000000322 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_ENTITLEMENTS = RemoveDistractionsiOS/ShieldActionExtension/Resources/ShieldAction.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = RemoveDistractionsiOS/ShieldActionExtension/Resources/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 0.1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = app.removedistracted.ios.shieldaction;
+				PRODUCT_NAME = ShieldAction;
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = 1;
@@ -395,6 +877,33 @@
 			buildConfigurations = (
 				A10000000000000000000061 /* Debug */,
 				A10000000000000000000062 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		A10000000000000000000130 /* Build configuration list for PBXNativeTarget "ContentFilter" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A10000000000000000000131 /* Debug */,
+				A10000000000000000000132 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		A10000000000000000000220 /* Build configuration list for PBXNativeTarget "ShieldConfiguration" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A10000000000000000000221 /* Debug */,
+				A10000000000000000000222 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		A10000000000000000000320 /* Build configuration list for PBXNativeTarget "ShieldAction" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A10000000000000000000321 /* Debug */,
+				A10000000000000000000322 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
