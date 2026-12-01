@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "id": "weekday-focus",
+  "name": "Weekday Focus",
+  "blocklistId": "workday",
+  "targetIds": ["instagram", "slack", "reddit"],
+  "timeZone": "America/Sao_Paulo",
+  "windows": [
+    {
+      "id": "morning",
+      "daysOfWeek": ["mon", "tue", "wed", "thu", "fri"],
+      "start": "09:00",
+      "end": "12:00"
+    },
+    {
+      "id": "afternoon",
+      "daysOfWeek": ["mon", "tue", "wed", "thu", "fri"],
+      "start": "13:00",
+      "end": "18:00"
+    }
+  ]
+}

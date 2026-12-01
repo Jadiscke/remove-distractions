@@ -100,25 +100,16 @@ These rules apply to an otherwise valid document.
 
 The path is a JSON pointer to the second entry. A domain target and a page target on that site may both appear. How those two targets combine is left to a later version.
 
-## How schedules and hard unlock attach later
+## How schedules and hard unlock attach
 
-Do not add windows, weekdays, or unlock methods to this schema. Keep "what is blocked" here. Put "when" and "how to escape" in sibling documents.
+Do not add windows, weekdays, or unlock methods to this schema. Keep "what is blocked" here. Put "when" in a schedule document and "how to escape" in a hard-unlock document.
 
-A sketch of a future schedule document (not implemented):
-
-```json
-{
-  "schemaVersion": 1,
-  "id": "weekday-focus",
-  "blocklistId": "workday",
-  "targetIds": ["instagram", "slack", "reddit"]
-}
-```
+The schedule document is defined in [`docs/schedule.md`](schedule.md). It cites this list with `blocklistId` and selected `targets[].id` values as `targetIds`.
 
 - `blocklistId` equals this file's `id`.
 - `targetIds` lists some of this file's `targets[].id` values. Always send `blocklistId` with `targetIds`. Target ids are unique per file, not globally.
 
-A hard-unlock rule belongs with the active schedule, not in this file.
+A hard-unlock rule belongs with the active schedule, not in this file. See [`docs/schedule.md`](schedule.md) for the attach sketch.
 
 Because later documents point at ids, one blocklist can sit under several schedules without copying targets.
 

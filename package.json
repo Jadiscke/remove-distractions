@@ -2,11 +2,13 @@
   "name": "remove-distractions-blocklist",
   "private": true,
   "version": "0.1.0",
-  "description": "Shared blocklist document for apps and web targets.",
+  "description": "Shared blocklist and schedule documents for apps, web targets, and recurring windows.",
   "type": "module",
   "exports": {
     ".": "./src/parse-blocklist.mjs",
-    "./schema.json": "./schema/blocklist.schema.json"
+    "./schedule": "./src/parse-schedule.mjs",
+    "./schema.json": "./schema/blocklist.schema.json",
+    "./schedule.schema.json": "./schema/schedule.schema.json"
   },
   "scripts": {
     "test": "node --test"

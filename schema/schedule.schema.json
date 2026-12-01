@@ -1,0 +1,102 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:remove-distractions:schedule:v1",
+  "title": "Schedule",
+  "description": "Version 1 names recurring local-time windows that block selected targets from one blocklist. Hard unlock policies are separate documents that cite this file's id.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "id", "name", "blocklistId", "targetIds", "timeZone", "windows"],
+  "properties": {
+    "schemaVersion": {
+      "description": "Document version. Only 1 is valid.",
+      "const": 1
+    },
+    "id": {
+      "description": "Stable id for this schedule. A later hard-unlock document stores it as scheduleId.",
+      "$ref": "#/$defs/slug"
+    },
+    "name": {
+      "description": "Name shown for this schedule.",
+      "$ref": "#/$defs/displayName"
+    },
+    "blocklistId": {
+      "description": "Id of the blocklist document this schedule cites.",
+      "$ref": "#/$defs/slug"
+    },
+    "targetIds": {
+      "description": "Target ids from that blocklist, in display order. At least one is required. Values must be unique in this file.",
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/slug" }
+    },
+    "timeZone": {
+      "description": "IANA time zone for every window. Wall-clock times are interpreted in this zone.",
+      "$ref": "#/$defs/timeZone"
+    },
+    "windows": {
+      "description": "Recurring weekly windows. At least one is required.",
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/window" }
+    }
+  },
+  "$defs": {
+    "slug": {
+      "description": "Stable id. Lowercase letters, digits, and hyphens, up to 64 characters.",
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]{0,63}$",
+      "minLength": 1,
+      "maxLength": 64
+    },
+    "displayName": {
+      "description": "Text shown to the person, with no leading or trailing whitespace.",
+      "type": "string",
+      "pattern": "^\\S(?:.*\\S)?$",
+      "minLength": 1,
+      "maxLength": 80
+    },
+    "timeZone": {
+      "description": "IANA time zone name such as America/Sao_Paulo or UTC. The parser checks it with Intl.",
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64
+    },
+    "clockTime": {
+      "description": "Local wall-clock time as HH:MM in 24-hour form.",
+      "type": "string",
+      "pattern": "^([01][0-9]|2[0-3]):[0-5][0-9]$",
+      "minLength": 5,
+      "maxLength": 5
+    },
+    "dayOfWeek": {
+      "description": "One weekday. Monday is mon.",
+      "type": "string",
+      "enum": ["mon", "tue", "wed", "thu", "fri", "sat", "sun"]
+    },
+    "window": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "daysOfWeek", "start", "end"],
+      "properties": {
+        "id": {
+          "description": "Stable id for this window inside the schedule.",
+          "$ref": "#/$defs/slug"
+        },
+        "daysOfWeek": {
+          "description": "Weekdays when this window starts. At least one. Values must be unique in the array.",
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/dayOfWeek" }
+        },
+        "start": {
+          "description": "Local start time inclusive.",
+          "$ref": "#/$defs/clockTime"
+        },
+        "end": {
+          "description": "Local end time exclusive. When end is earlier than start, the window crosses midnight onto the next calendar day.",
+          "$ref": "#/$defs/clockTime"
+        }
+      }
+    }
+  }
+}
