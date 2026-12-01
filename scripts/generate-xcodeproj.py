@@ -24,6 +24,7 @@ IDS = {
     "mac_product": "A10000000000000000000016",
     "mac_ent_personal": "A10000000000000000000017",
     "mac_installer": "A10000000000000000000018",
+    "mac_publisher": "A10000000000000000000019",
     "mac_target": "A10000000000000000000030",
     "mac_sources": "A10000000000000000000031",
     "mac_resources": "A10000000000000000000032",
@@ -85,6 +86,8 @@ IDS = {
     "cf_proxy": "A10000000000000000000140",
     "cf_dependency": "A10000000000000000000141",
     "cf_embed_file": "A10000000000000000000142",
+    "cf_package_dep": "A10000000000000000000143",
+    "cf_product_dep": "A10000000000000000000144",
     # iOS Shield Configuration
     "sc_group": "A10000000000000000000200",
     "sc_src_group": "A10000000000000000000201",
@@ -139,11 +142,13 @@ def build() -> str:
 /* Begin PBXBuildFile section */
 		{i['mac_app']} /* RemoveDistractionsMacApp.swift in Sources */ = {{isa = PBXBuildFile; fileRef = {i['mac_app']}F /* RemoveDistractionsMacApp.swift */; }};
 		{i['mac_installer']} /* ContentFilterInstaller.swift in Sources */ = {{isa = PBXBuildFile; fileRef = {i['mac_installer']}F /* ContentFilterInstaller.swift */; }};
+		{i['mac_publisher']} /* DomainBlockingPublisher.swift in Sources */ = {{isa = PBXBuildFile; fileRef = {i['mac_publisher']}F /* DomainBlockingPublisher.swift */; }};
 		{i['ios_app']} /* RemoveDistractionsiOSApp.swift in Sources */ = {{isa = PBXBuildFile; fileRef = {i['ios_app']}F /* RemoveDistractionsiOSApp.swift */; }};
 		{i['mac_product_dep']} /* RemoveDistractionsModels in Frameworks */ = {{isa = PBXBuildFile; productRef = {i['mac_package_dep']} /* RemoveDistractionsModels */; }};
 		{i['ios_product_dep']} /* RemoveDistractionsModels in Frameworks */ = {{isa = PBXBuildFile; productRef = {i['ios_package_dep']} /* RemoveDistractionsModels */; }};
 		{i['mac_sync_product_dep']} /* RemoveDistractionsSync in Frameworks */ = {{isa = PBXBuildFile; productRef = {i['mac_sync_package_dep']} /* RemoveDistractionsSync */; }};
 		{i['ios_sync_product_dep']} /* RemoveDistractionsSync in Frameworks */ = {{isa = PBXBuildFile; productRef = {i['ios_sync_package_dep']} /* RemoveDistractionsSync */; }};
+		{i['cf_product_dep']} /* RemoveDistractionsModels in Frameworks */ = {{isa = PBXBuildFile; productRef = {i['cf_package_dep']} /* RemoveDistractionsModels */; }};
 		{i['cf_main']} /* main.swift in Sources */ = {{isa = PBXBuildFile; fileRef = {i['cf_main']}F /* main.swift */; }};
 		{i['cf_data']} /* FilterDataProvider.swift in Sources */ = {{isa = PBXBuildFile; fileRef = {i['cf_data']}F /* FilterDataProvider.swift */; }};
 		{i['cf_blockpage_swift']} /* BlockPage.swift in Sources */ = {{isa = PBXBuildFile; fileRef = {i['cf_blockpage_swift']}F /* BlockPage.swift */; }};
@@ -208,6 +213,7 @@ def build() -> str:
 /* Begin PBXFileReference section */
 		{i['mac_app']}F /* RemoveDistractionsMacApp.swift */ = {{isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RemoveDistractionsMacApp.swift; sourceTree = "<group>"; }};
 		{i['mac_installer']}F /* ContentFilterInstaller.swift */ = {{isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentFilterInstaller.swift; sourceTree = "<group>"; }};
+		{i['mac_publisher']}F /* DomainBlockingPublisher.swift */ = {{isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DomainBlockingPublisher.swift; sourceTree = "<group>"; }};
 		{i['ios_app']}F /* RemoveDistractionsiOSApp.swift */ = {{isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RemoveDistractionsiOSApp.swift; sourceTree = "<group>"; }};
 		{i['mac_info']} /* Info.plist */ = {{isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; }};
 		{i['ios_info']} /* Info.plist */ = {{isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; }};
@@ -260,6 +266,7 @@ def build() -> str:
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				{i['cf_product_dep']} /* RemoveDistractionsModels in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		}};
@@ -324,6 +331,7 @@ def build() -> str:
 			children = (
 				{i['mac_app']}F /* RemoveDistractionsMacApp.swift */,
 				{i['mac_installer']}F /* ContentFilterInstaller.swift */,
+				{i['mac_publisher']}F /* DomainBlockingPublisher.swift */,
 			);
 			path = Sources;
 			sourceTree = "<group>";
@@ -514,6 +522,9 @@ def build() -> str:
 			dependencies = (
 			);
 			name = ContentFilter;
+			packageProductDependencies = (
+				{i['cf_package_dep']} /* RemoveDistractionsModels */,
+			);
 			productName = ContentFilter;
 			productReference = {i['cf_product']} /* ContentFilter.systemextension */;
 			productType = "com.apple.product-type.system-extension";
@@ -651,6 +662,7 @@ def build() -> str:
 			files = (
 				{i['mac_app']} /* RemoveDistractionsMacApp.swift in Sources */,
 				{i['mac_installer']} /* ContentFilterInstaller.swift in Sources */,
+				{i['mac_publisher']} /* DomainBlockingPublisher.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		}};
@@ -1058,6 +1070,11 @@ def build() -> str:
 			productName = RemoveDistractionsModels;
 		}};
 		{i['ios_package_dep']} /* RemoveDistractionsModels */ = {{
+			isa = XCSwiftPackageProductDependency;
+			package = {i['package_ref']} /* XCLocalSwiftPackageReference "../Packages/RemoveDistractionsModels" */;
+			productName = RemoveDistractionsModels;
+		}};
+		{i['cf_package_dep']} /* RemoveDistractionsModels */ = {{
 			isa = XCSwiftPackageProductDependency;
 			package = {i['package_ref']} /* XCLocalSwiftPackageReference "../Packages/RemoveDistractionsModels" */;
 			productName = RemoveDistractionsModels;

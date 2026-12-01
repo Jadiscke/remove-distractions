@@ -5,14 +5,16 @@ import os.log
 
 private let log = Logger(subsystem: "app.removedistracted.mac", category: "ContentFilter")
 
-/// Host-app wiring for activating the content-filter system extension.
-/// Stub only: request APIs are present; no production install / filter config yet.
+/// Host-app wiring for activating the content-filter system extension and saving filter prefs.
 @MainActor
 final class ContentFilterInstaller: NSObject, ObservableObject {
     @Published private(set) var statusNote =
         "Content filter system extension not requested yet."
 
     private let extensionBundleIdentifier = "app.removedistracted.mac.contentfilter"
+    /// Remediation map key reserved for BlockPage.html. macOS has no remediationMap API;
+    /// the HTML stays bundled in the system extension for the documented `block` key.
+    private let remediationMapKey = "block"
 
     /// Ask macOS to activate the embedded system extension (Developer ID / notarized path).
     func requestActivation() {
@@ -26,15 +28,46 @@ final class ContentFilterInstaller: NSObject, ObservableObject {
         log.info("Submitted system extension activation request")
     }
 
-    /// Placeholder for loading an `NEFilterManager` configuration after the extension is approved.
-    func configureFilterManagerPlaceholder() async {
-        // Real flow (later):
-        // 1. Wait until System Settings shows the extension as allowed.
-        // 2. NEFilterManager.shared().loadFromPreferences
-        // 3. Attach providerConfiguration pointing at the system extension
-        // 4. enable + saveToPreferences
-        // 5. Honor schedule + hard-unlock overrides before drop/remediate
-        statusNote = "Filter manager configuration is a stub — no preferences written."
+    /// Load, configure, enable, and save `NEFilterManager` for the embedded system extension.
+    ///
+    /// macOS content filters use **socket** filtering only (`filterBrowsers` and remediationMap
+    /// are unavailable). The provider is the activated system extension
+    /// `app.removedistracted.mac.contentfilter`. BlockPage.html remains the remediation asset
+    /// for key `block`.
+    func configureFilterManager() async {
+        let manager = NEFilterManager.shared()
+        do {
+            try await manager.loadFromPreferences()
+        } catch {
+            statusNote = "Failed to load filter preferences: \(error.localizedDescription)"
+            log.error("loadFromPreferences failed: \(error.localizedDescription, privacy: .public)")
+            return
+        }
+
+        let configuration = manager.providerConfiguration ?? NEFilterProviderConfiguration()
+        configuration.filterSockets = true
+        configuration.username = "Remove Distracted"
+        configuration.organization = "Remove Distracted"
+        configuration.vendorConfiguration = [
+            "providerBundleIdentifier": extensionBundleIdentifier,
+            "remediationMapKey": remediationMapKey,
+            "blockPageResource": "BlockPage.html",
+        ]
+
+        manager.providerConfiguration = configuration
+        manager.localizedDescription = "Remove Distracted Domain Filter"
+        manager.grade = .firewall
+        manager.isEnabled = true
+
+        do {
+            try await manager.saveToPreferences()
+            statusNote =
+                "Filter preferences saved (filterSockets → \(extensionBundleIdentifier); remediation key “\(remediationMapKey)” / BlockPage.html noted in vendorConfiguration)."
+            log.info("Saved NEFilterManager preferences")
+        } catch {
+            statusNote = "Failed to save filter preferences: \(error.localizedDescription)"
+            log.error("saveToPreferences failed: \(error.localizedDescription, privacy: .public)")
+        }
     }
 }
 

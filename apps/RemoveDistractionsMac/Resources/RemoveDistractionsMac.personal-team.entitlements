@@ -2,6 +2,10 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
-	<!-- Personal-team local run: omit iCloud container until a paid team configures one. -->
+	<!--
+	  Personal-team local run: omit iCloud, Network Extension, and App Group keys.
+	  Domain-blocking App Group (group.app.removedistracted) needs a paid team /
+	  Release entitlements — see docs/local-testing.md.
+	-->
 </dict>
 </plist>

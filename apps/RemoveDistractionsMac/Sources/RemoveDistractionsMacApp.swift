@@ -25,12 +25,13 @@ struct ContentView: View {
     @ObservedObject var contentFilterInstaller: ContentFilterInstaller
     @Environment(\.scenePhase) private var scenePhase
     @State private var sampleBlocklistName: String = "—"
+    @State private var domainBlockingNote: String = "Domain-blocking snapshot not published yet."
 
     var body: some View {
         VStack(alignment: .leading, spacing: 16) {
-            Text("Remove Distractions")
+            Text("Remove Distracted")
                 .font(.largeTitle.weight(.semibold))
-            Text("Mac scaffold — content filter system extension stub (no real blocking yet).")
+            Text("Mac host — publishes active domain rules to the content filter via App Group.")
                 .foregroundStyle(.secondary)
 
             Group {
@@ -47,10 +48,15 @@ struct ContentView: View {
                     Text("Last error: \(error)")
                         .foregroundStyle(.red)
                 }
+                Text(domainBlockingNote)
+                    .foregroundStyle(.secondary)
             }
 
             Button {
-                Task { await syncController.syncNow() }
+                Task {
+                    await syncController.syncNow()
+                    publishDomainBlocking()
+                }
             } label: {
                 if syncController.isSyncing {
                     Text("Syncing…")
@@ -66,15 +72,15 @@ struct ContentView: View {
                     .font(.headline)
                 Text(contentFilterInstaller.statusNote)
                     .foregroundStyle(.secondary)
-                Button("Request system extension activation (stub)") {
+                Button("Request system extension activation") {
                     contentFilterInstaller.requestActivation()
                 }
-                Button("Configure NEFilterManager (stub)") {
-                    Task { await contentFilterInstaller.configureFilterManagerPlaceholder() }
+                Button("Configure NEFilterManager") {
+                    Task { await contentFilterInstaller.configureFilterManager() }
                 }
             }
 
-            Text(macPlaceholderNotes)
+            Text(macNotes)
                 .font(.caption)
                 .foregroundStyle(.secondary)
                 .textSelection(.enabled)
@@ -84,21 +90,37 @@ struct ContentView: View {
         .task {
             sampleBlocklistName = loadBundledSampleName()
             await syncController.syncIfDue()
+            publishDomainBlocking()
         }
         .onChange(of: scenePhase) { _, phase in
             guard phase == .active else { return }
-            Task { await syncController.syncIfDue() }
+            Task {
+                await syncController.syncIfDue()
+                publishDomainBlocking()
+            }
+        }
+        .onChange(of: syncController.lastSnapshot?.syncedAt) { _, _ in
+            publishDomainBlocking()
         }
     }
 
-    private var macPlaceholderNotes: String {
+    private var macNotes: String {
         """
-        Stub targets:
-        • ContentFilterExtension (NEFilterDataProvider) — always allows
-        • BlockPage.html placeholder for custom remediation UI
+        Domain blocking:
+        • After sync, host writes DomainBlockingSnapshot to App Group group.app.removedistracted
+        • ContentFilterExtension drops matching socket flows; BlockPage.html is remediation map key “block”
+        • Hard-unlock overrides in the App Group are honored when present (challenge UI later)
         • App-blocking helper still later
-        Notarized path (paid Developer ID): sign app + system extension → notarytool submit → staple → user approves in System Settings. See docs/local-testing.md.
+        Notarized path (paid Developer ID): sign app + system extension → notarytool submit → staple → approve in System Settings → Configure NEFilterManager. See docs/local-testing.md.
         """
+    }
+
+    private func publishDomainBlocking() {
+        guard let snapshot = syncController.lastSnapshot else {
+            domainBlockingNote = "No sync snapshot yet — domain rules not published."
+            return
+        }
+        domainBlockingNote = DomainBlockingPublisher.publish(from: snapshot)
     }
 
     private func loadBundledSampleName() -> String {

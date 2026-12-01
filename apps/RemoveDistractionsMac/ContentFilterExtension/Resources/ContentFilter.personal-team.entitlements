@@ -3,8 +3,9 @@
 <plist version="1.0">
 <dict>
 	<!--
-	  Free / personal-team Debug path: omit Network Extension entitlements so Xcode can
-	  still compile the stub. Real system-extension install needs a paid team + NE entitlement.
+	  Free / personal-team Debug path: omit Network Extension and App Group entitlements
+	  so Xcode can still compile. Real install + App Group (group.app.removedistracted)
+	  needs a paid team / Release entitlements — see docs/local-testing.md.
 	-->
 </dict>
 </plist>

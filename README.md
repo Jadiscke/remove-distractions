@@ -15,9 +15,9 @@ When a focus block is active, the easy escape hatch (just reopen the app or site
 
 ## Status
 
-**Early.** Shared blocklist/schedule/hard-unlock JSON + Node parsers are in place. Swift packages cover models and an iCloud Drive sync shell. Mac/iOS SwiftUI apps wire daily + manual sync. Content-filter and Screen Time shield **stubs** exist (no real enforcement yet).
+**Early.** Shared blocklist/schedule/hard-unlock JSON + Node parsers are in place. Swift packages cover models and an iCloud Drive sync shell. Mac/iOS SwiftUI apps wire daily + manual sync. **Mac domain blocking is wired**: the host publishes active domain rules to App Group `group.app.removedistracted`; the content filter remediates/drops matching hosts and honors local hard-unlock overrides when present. iOS shields remain stubs. Hard-unlock challenge UI and Mac app helper are still later.
 
-Stack decisions (Mac Developer ID first, local iOS sideload for free testing, Family Controls OK to request, iCloud Drive sync): see Project store `docs/stack-choice.md` when working in the Cursor Project, [`docs/local-testing.md`](docs/local-testing.md) for local runs, and [`docs/sync.md`](docs/sync.md) for sync layout.
+Stack decisions (Mac Developer ID first, local iOS sideload for free testing, Family Controls OK to request, iCloud Drive sync): see Project store `docs/stack-choice.md` when working in the Cursor Project, [`docs/local-testing.md`](docs/local-testing.md) for local runs (activation, notarization, App Group, signing blockers), and [`docs/sync.md`](docs/sync.md) for sync layout.
 
 ## Shared documents
 
@@ -66,10 +66,10 @@ npm test
 
 | Platform | Path | Status |
 |----------|------|--------|
-| Shared models | [`Packages/RemoveDistractionsModels`](Packages/RemoveDistractionsModels) | Codable + validation aligned with schema |
+| Shared models | [`Packages/RemoveDistractionsModels`](Packages/RemoveDistractionsModels) | Codable + validation + domain-blocking snapshot/decision + App Group store |
 | Sync shell | [`Packages/RemoveDistractionsSync`](Packages/RemoveDistractionsSync) | iCloud Drive / local fallback JSON store |
 | iPhone | [`apps/RemoveDistractionsiOS`](apps/RemoveDistractionsiOS) | SwiftUI + Shield Configuration/Action stubs; Family Controls placeholder |
-| Mac | [`apps/RemoveDistractionsMac`](apps/RemoveDistractionsMac) | SwiftUI + content-filter system extension stub + block page; app helper later |
+| Mac | [`apps/RemoveDistractionsMac`](apps/RemoveDistractionsMac) | SwiftUI + content-filter domain blocking (App Group snapshot, NEFilterManager, BlockPage); app helper later |
 | Xcode | [`apps/RemoveDistractions.xcodeproj`](apps/RemoveDistractions.xcodeproj) | Mac + iOS hosts + ContentFilter / shield targets |
 
 ## Contributing / running

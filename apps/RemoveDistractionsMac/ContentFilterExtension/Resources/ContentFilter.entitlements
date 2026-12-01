@@ -9,5 +9,10 @@
 	</array>
 	<key>com.apple.security.app-sandbox</key>
 	<true/>
+	<!-- Shared with Mac host for domain-blocking snapshot + hard-unlock overrides. -->
+	<key>com.apple.security.application-groups</key>
+	<array>
+		<string>group.app.removedistracted</string>
+	</array>
 </dict>
 </plist>

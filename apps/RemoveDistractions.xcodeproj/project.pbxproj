@@ -9,11 +9,13 @@
 /* Begin PBXBuildFile section */
 		A10000000000000000000013 /* RemoveDistractionsMacApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000013F /* RemoveDistractionsMacApp.swift */; };
 		A10000000000000000000018 /* ContentFilterInstaller.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000018F /* ContentFilterInstaller.swift */; };
+		A10000000000000000000019 /* DomainBlockingPublisher.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000019F /* DomainBlockingPublisher.swift */; };
 		A10000000000000000000023 /* RemoveDistractionsiOSApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000023F /* RemoveDistractionsiOSApp.swift */; };
 		A10000000000000000000083 /* RemoveDistractionsModels in Frameworks */ = {isa = PBXBuildFile; productRef = A10000000000000000000081 /* RemoveDistractionsModels */; };
 		A10000000000000000000084 /* RemoveDistractionsModels in Frameworks */ = {isa = PBXBuildFile; productRef = A10000000000000000000082 /* RemoveDistractionsModels */; };
 		A10000000000000000000088 /* RemoveDistractionsSync in Frameworks */ = {isa = PBXBuildFile; productRef = A10000000000000000000086 /* RemoveDistractionsSync */; };
 		A10000000000000000000089 /* RemoveDistractionsSync in Frameworks */ = {isa = PBXBuildFile; productRef = A10000000000000000000087 /* RemoveDistractionsSync */; };
+		A10000000000000000000144 /* RemoveDistractionsModels in Frameworks */ = {isa = PBXBuildFile; productRef = A10000000000000000000143 /* RemoveDistractionsModels */; };
 		A10000000000000000000103 /* main.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000103F /* main.swift */; };
 		A10000000000000000000104 /* FilterDataProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000104F /* FilterDataProvider.swift */; };
 		A10000000000000000000105 /* BlockPage.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000105F /* BlockPage.swift */; };
@@ -78,6 +80,7 @@
 /* Begin PBXFileReference section */
 		A10000000000000000000013F /* RemoveDistractionsMacApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RemoveDistractionsMacApp.swift; sourceTree = "<group>"; };
 		A10000000000000000000018F /* ContentFilterInstaller.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentFilterInstaller.swift; sourceTree = "<group>"; };
+		A10000000000000000000019F /* DomainBlockingPublisher.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DomainBlockingPublisher.swift; sourceTree = "<group>"; };
 		A10000000000000000000023F /* RemoveDistractionsiOSApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RemoveDistractionsiOSApp.swift; sourceTree = "<group>"; };
 		A10000000000000000000014 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		A10000000000000000000024 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
@@ -130,6 +133,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				A10000000000000000000144 /* RemoveDistractionsModels in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -194,6 +198,7 @@
 			children = (
 				A10000000000000000000013F /* RemoveDistractionsMacApp.swift */,
 				A10000000000000000000018F /* ContentFilterInstaller.swift */,
+				A10000000000000000000019F /* DomainBlockingPublisher.swift */,
 			);
 			path = Sources;
 			sourceTree = "<group>";
@@ -384,6 +389,9 @@
 			dependencies = (
 			);
 			name = ContentFilter;
+			packageProductDependencies = (
+				A10000000000000000000143 /* RemoveDistractionsModels */,
+			);
 			productName = ContentFilter;
 			productReference = A10000000000000000000110 /* ContentFilter.systemextension */;
 			productType = "com.apple.product-type.system-extension";
@@ -521,6 +529,7 @@
 			files = (
 				A10000000000000000000013 /* RemoveDistractionsMacApp.swift in Sources */,
 				A10000000000000000000018 /* ContentFilterInstaller.swift in Sources */,
+				A10000000000000000000019 /* DomainBlockingPublisher.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -928,6 +937,11 @@
 			productName = RemoveDistractionsModels;
 		};
 		A10000000000000000000082 /* RemoveDistractionsModels */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = A10000000000000000000080 /* XCLocalSwiftPackageReference "../Packages/RemoveDistractionsModels" */;
+			productName = RemoveDistractionsModels;
+		};
+		A10000000000000000000143 /* RemoveDistractionsModels */ = {
 			isa = XCSwiftPackageProductDependency;
 			package = A10000000000000000000080 /* XCLocalSwiftPackageReference "../Packages/RemoveDistractionsModels" */;
 			productName = RemoveDistractionsModels;
