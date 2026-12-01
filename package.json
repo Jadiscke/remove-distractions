@@ -1,0 +1,17 @@
+{
+  "name": "remove-distractions-blocklist",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Shared blocklist document for apps and web targets.",
+  "type": "module",
+  "exports": {
+    ".": "./src/parse-blocklist.mjs",
+    "./schema.json": "./schema/blocklist.schema.json"
+  },
+  "scripts": {
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=20.10"
+  }
+}

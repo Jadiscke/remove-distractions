@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "id": "workday",
+  "name": "Workday",
+  "targets": [
+    {
+      "kind": "app",
+      "id": "instagram",
+      "displayName": "Instagram",
+      "bundleIds": {
+        "ios": "com.burbn.instagram"
+      }
+    },
+    {
+      "kind": "app",
+      "id": "slack",
+      "displayName": "Slack",
+      "bundleIds": {
+        "ios": "com.tinyspeck.chatlyio",
+        "macos": "com.tinyspeck.slackmacgap"
+      }
+    },
+    {
+      "kind": "web",
+      "id": "reddit",
+      "displayName": "Reddit",
+      "scope": "domain",
+      "domains": ["reddit.com", "redd.it"]
+    },
+    {
+      "kind": "web",
+      "id": "youtube",
+      "displayName": "YouTube",
+      "scope": "domain",
+      "domains": ["youtube.com", "youtu.be", "youtube-nocookie.com"]
+    },
+    {
+      "kind": "web",
+      "id": "youtube-shorts",
+      "displayName": "YouTube Shorts",
+      "scope": "page",
+      "urlPrefix": "https://www.youtube.com/shorts"
+    }
+  ]
+}

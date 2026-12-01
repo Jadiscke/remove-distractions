@@ -1,0 +1,119 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:remove-distractions:blocklist:v1",
+  "title": "Blocklist",
+  "description": "Version 1 names the apps and web targets on one list. Schedules and hard unlock policies are separate documents that cite this file's id and target ids.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "id", "name", "targets"],
+  "properties": {
+    "schemaVersion": {
+      "description": "Document version. Only 1 is valid.",
+      "const": 1
+    },
+    "id": {
+      "description": "Stable id for this list. A later schedule stores it as blocklistId.",
+      "$ref": "#/$defs/slug"
+    },
+    "name": {
+      "description": "Name shown for this list.",
+      "$ref": "#/$defs/displayName"
+    },
+    "targets": {
+      "description": "Apps and web targets in display order. An empty array is valid.",
+      "type": "array",
+      "items": {
+        "oneOf": [
+          { "$ref": "#/$defs/appTarget" },
+          { "$ref": "#/$defs/domainTarget" },
+          { "$ref": "#/$defs/pageTarget" }
+        ]
+      }
+    }
+  },
+  "$defs": {
+    "slug": {
+      "description": "Stable id. Lowercase letters, digits, and hyphens, up to 64 characters.",
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]{0,63}$",
+      "minLength": 1,
+      "maxLength": 64
+    },
+    "displayName": {
+      "description": "Text shown to the person, with no leading or trailing whitespace.",
+      "type": "string",
+      "pattern": "^\\S(?:.*\\S)?$",
+      "minLength": 1,
+      "maxLength": 80
+    },
+    "bundleId": {
+      "description": "Apple CFBundleIdentifier for one platform.",
+      "type": "string",
+      "pattern": "^[A-Za-z][A-Za-z0-9-]*(?:\\.[A-Za-z][A-Za-z0-9-]*)+$",
+      "minLength": 3,
+      "maxLength": 255
+    },
+    "domain": {
+      "description": "Lowercase hostname. Matches that host and every subdomain.",
+      "type": "string",
+      "pattern": "^(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\\.)+[a-z]{2,63}$",
+      "minLength": 4,
+      "maxLength": 253
+    },
+    "urlPrefix": {
+      "description": "Absolute http or https URL with no fragment. The host is lowercase ASCII. A visit matches when the URL without its fragment equals this prefix, or when its path matches on a segment boundary (see docs/blocklist.md).",
+      "type": "string",
+      "pattern": "^https?:\\/\\/(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\\.)+[a-z]{2,63}(?::[0-9]{1,5})?(?:\\/[A-Za-z0-9._~!$&'()*+,;=:@%-]*)*(?:\\?[A-Za-z0-9._~!$&'()*+,;=:@%/?-]*)?$",
+      "minLength": 10,
+      "maxLength": 2048
+    },
+    "appTarget": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "id", "displayName", "bundleIds"],
+      "properties": {
+        "kind": { "const": "app" },
+        "id": { "$ref": "#/$defs/slug" },
+        "displayName": { "$ref": "#/$defs/displayName" },
+        "bundleIds": {
+          "type": "object",
+          "additionalProperties": false,
+          "minProperties": 1,
+          "properties": {
+            "ios": { "$ref": "#/$defs/bundleId" },
+            "macos": { "$ref": "#/$defs/bundleId" }
+          }
+        }
+      }
+    },
+    "domainTarget": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "id", "displayName", "scope", "domains"],
+      "properties": {
+        "kind": { "const": "web" },
+        "id": { "$ref": "#/$defs/slug" },
+        "displayName": { "$ref": "#/$defs/displayName" },
+        "scope": { "const": "domain" },
+        "domains": {
+          "type": "array",
+          "minItems": 1,
+          "description": "Hosts for this target. Any listed host matches, including its subdomains. Use several entries for aliases such as youtube.com and youtu.be.",
+          "items": { "$ref": "#/$defs/domain" }
+        }
+      }
+    },
+    "pageTarget": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "id", "displayName", "scope", "urlPrefix"],
+      "properties": {
+        "kind": { "const": "web" },
+        "id": { "$ref": "#/$defs/slug" },
+        "displayName": { "$ref": "#/$defs/displayName" },
+        "scope": { "const": "page" },
+        "urlPrefix": { "$ref": "#/$defs/urlPrefix" }
+      }
+    }
+  }
+}
