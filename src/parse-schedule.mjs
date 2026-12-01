@@ -226,6 +226,119 @@ export function isScheduleActive(schedule, date = new Date()) {
   return schedule.windows.some((window) => windowContains(window, local));
 }
 
+function zonedInstant(timeZone, year, monthIndex, day, hour, minute) {
+  const utcGuess = Date.UTC(year, monthIndex, day, hour, minute, 0);
+  const parts = new Intl.DateTimeFormat("en-US", {
+    timeZone,
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+    hour: "2-digit",
+    minute: "2-digit",
+    hourCycle: "h23",
+  }).formatToParts(new Date(utcGuess));
+  const read = (type) => Number(parts.find((part) => part.type === type)?.value);
+  const asUTC = Date.UTC(read("year"), read("month") - 1, read("day"), read("hour"), read("minute"), 0);
+  return new Date(utcGuess - (asUTC - utcGuess));
+}
+
+function mondayOnOrBefore(date, timeZone) {
+  const parts = new Intl.DateTimeFormat("en-US", {
+    timeZone,
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+    weekday: "short",
+  }).formatToParts(date);
+  const read = (type) => parts.find((part) => part.type === type)?.value;
+  const weekdayMap = { Mon: 0, Tue: 1, Wed: 2, Thu: 3, Fri: 4, Sat: 5, Sun: 6 };
+  const offset = weekdayMap[read("weekday")];
+  const year = Number(read("year"));
+  const monthIndex = Number(read("month")) - 1;
+  const day = Number(read("day")) - offset;
+  return zonedInstant(timeZone, year, monthIndex, day, 0, 0);
+}
+
+function addLocalDays(instant, timeZone, days) {
+  const parts = new Intl.DateTimeFormat("en-US", {
+    timeZone,
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+  }).formatToParts(instant);
+  const read = (type) => Number(parts.find((part) => part.type === type)?.value);
+  return zonedInstant(timeZone, read("year"), read("month") - 1, read("day") + days, 0, 0);
+}
+
+function clockOnDay(dayStart, timeZone, clock) {
+  const parts = new Intl.DateTimeFormat("en-US", {
+    timeZone,
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+  }).formatToParts(dayStart);
+  const read = (type) => Number(parts.find((part) => part.type === type)?.value);
+  const hours = Number(clock.slice(0, 2));
+  const minutes = Number(clock.slice(3, 5));
+  return zonedInstant(timeZone, read("year"), read("month") - 1, read("day"), hours, minutes);
+}
+
+/**
+ * Absolute half-open intervals for one local week that contains `around`.
+ */
+function absoluteIntervalsForWeek(schedule, around = new Date("2026-03-02T12:00:00.000Z")) {
+  const weekStart = mondayOnOrBefore(around, schedule.timeZone);
+  const intervals = [];
+  for (const window of schedule.windows) {
+    for (const day of window.daysOfWeek) {
+      const dayOffset = dayIndex.get(day);
+      if (dayOffset === undefined) continue;
+      const startDay = addLocalDays(weekStart, schedule.timeZone, dayOffset);
+      const start = clockOnDay(startDay, schedule.timeZone, window.start);
+      const startMinutes = parseMinutes(window.start);
+      const endMinutes = parseMinutes(window.end);
+      let end;
+      if (startMinutes < endMinutes) {
+        end = clockOnDay(startDay, schedule.timeZone, window.end);
+      } else {
+        const nextDay = addLocalDays(startDay, schedule.timeZone, 1);
+        end = clockOnDay(nextDay, schedule.timeZone, window.end);
+      }
+      if (start.getTime() < end.getTime()) {
+        intervals.push({ start: start.getTime(), end: end.getTime() });
+      }
+    }
+  }
+  return intervals.sort((a, b) => a.start - b.start || a.end - b.end);
+}
+
+function intervalsOverlap(left, right) {
+  return left.start < right.end && right.start < left.end;
+}
+
+/**
+ * v1 forbids overlapping schedules. Returns one record per overlapping pair
+ * (sorted by id) found in a representative local week.
+ */
+export function findScheduleOverlaps(schedules, around = new Date("2026-03-02T12:00:00.000Z")) {
+  const byId = [...schedules].sort((a, b) => a.id.localeCompare(b.id));
+  const intervalsById = new Map(
+    byId.map((schedule) => [schedule.id, absoluteIntervalsForWeek(schedule, around)]),
+  );
+  const overlaps = [];
+  for (let i = 0; i < byId.length; i += 1) {
+    for (let j = i + 1; j < byId.length; j += 1) {
+      const left = byId[i];
+      const right = byId[j];
+      const leftIntervals = intervalsById.get(left.id) ?? [];
+      const rightIntervals = intervalsById.get(right.id) ?? [];
+      const hit = leftIntervals.some((a) => rightIntervals.some((b) => intervalsOverlap(a, b)));
+      if (hit) overlaps.push({ leftId: left.id, rightId: right.id });
+    }
+  }
+  return overlaps;
+}
+
 export function parseSchedule(input) {
   let data = input;
   if (typeof input === "string") {

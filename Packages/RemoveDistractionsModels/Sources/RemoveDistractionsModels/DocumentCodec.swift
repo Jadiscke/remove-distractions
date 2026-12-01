@@ -20,11 +20,19 @@ public enum DocumentCodec {
         try jsonDecoder.decode(ScheduleDocument.self, from: data)
     }
 
+    public static func decodeHardUnlock(from data: Data) throws -> HardUnlockPolicy {
+        try jsonDecoder.decode(HardUnlockPolicy.self, from: data)
+    }
+
     public static func encode(_ document: BlocklistDocument) throws -> Data {
         try jsonEncoder.encode(document)
     }
 
     public static func encode(_ document: ScheduleDocument) throws -> Data {
+        try jsonEncoder.encode(document)
+    }
+
+    public static func encode(_ document: HardUnlockPolicy) throws -> Data {
         try jsonEncoder.encode(document)
     }
 }

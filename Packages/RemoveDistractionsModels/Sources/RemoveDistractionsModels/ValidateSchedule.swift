@@ -74,6 +74,106 @@ public enum ScheduleValidation {
         return false
     }
 
+    /// One overlapping pair of schedule ids (sorted).
+    public struct ScheduleOverlap: Equatable, Sendable {
+        public var leftId: String
+        public var rightId: String
+
+        public init(leftId: String, rightId: String) {
+            self.leftId = leftId
+            self.rightId = rightId
+        }
+    }
+
+    /// v1 forbids overlapping schedules. Samples a representative local week containing `around`.
+    public static func findOverlaps(
+        _ schedules: [ScheduleDocument],
+        around: Date = Date(timeIntervalSince1970: 1_772_452_800) // 2026-03-02T12:00:00Z
+    ) -> [ScheduleOverlap] {
+        let byId = schedules.sorted { $0.id < $1.id }
+        let intervalsById: [String: [DateInterval]] = Dictionary(
+            uniqueKeysWithValues: byId.map { ($0.id, absoluteIntervals(for: $0, around: around)) }
+        )
+        var overlaps: [ScheduleOverlap] = []
+        for i in 0 ..< byId.count {
+            for j in (i + 1) ..< byId.count {
+                let left = byId[i]
+                let right = byId[j]
+                let leftIntervals = intervalsById[left.id] ?? []
+                let rightIntervals = intervalsById[right.id] ?? []
+                // Half-open [start, end): adjacent windows that share an endpoint do not overlap.
+                let hit = leftIntervals.contains { a in
+                    rightIntervals.contains { b in a.start < b.end && b.start < a.end }
+                }
+                if hit {
+                    overlaps.append(ScheduleOverlap(leftId: left.id, rightId: right.id))
+                }
+            }
+        }
+        return overlaps
+    }
+
+    private static func absoluteIntervals(for schedule: ScheduleDocument, around: Date) -> [DateInterval] {
+        guard let zone = TimeZone(identifier: schedule.timeZone) else { return [] }
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = zone
+        guard let weekStart = mondayOnOrBefore(around, calendar: calendar) else { return [] }
+
+        var intervals: [DateInterval] = []
+        for window in schedule.windows {
+            guard
+                let startMinutes = minutesSinceMidnight(window.start),
+                let endMinutes = minutesSinceMidnight(window.end),
+                startMinutes != endMinutes
+            else { continue }
+
+            for day in window.daysOfWeek {
+                // Monday-based offset in the sample week (mon=0 … sun=6).
+                let dayOffset = (day.weekdayIndex + 6) % 7
+                guard let startDay = calendar.date(byAdding: .day, value: dayOffset, to: weekStart) else {
+                    continue
+                }
+                guard let start = calendar.date(
+                    bySettingHour: startMinutes / 60,
+                    minute: startMinutes % 60,
+                    second: 0,
+                    of: startDay
+                ) else { continue }
+
+                let end: Date?
+                if startMinutes < endMinutes {
+                    end = calendar.date(
+                        bySettingHour: endMinutes / 60,
+                        minute: endMinutes % 60,
+                        second: 0,
+                        of: startDay
+                    )
+                } else if let nextDay = calendar.date(byAdding: .day, value: 1, to: startDay) {
+                    end = calendar.date(
+                        bySettingHour: endMinutes / 60,
+                        minute: endMinutes % 60,
+                        second: 0,
+                        of: nextDay
+                    )
+                } else {
+                    end = nil
+                }
+                guard let end, start < end else { continue }
+                intervals.append(DateInterval(start: start, end: end))
+            }
+        }
+        return intervals.sorted { $0.start < $1.start }
+    }
+
+    private static func mondayOnOrBefore(_ date: Date, calendar: Calendar) -> Date? {
+        let weekday = calendar.component(.weekday, from: date) // 1=Sun … 7=Sat
+        let daysFromMonday = (weekday + 5) % 7
+        guard let dayStart = calendar.date(bySettingHour: 0, minute: 0, second: 0, of: date) else {
+            return nil
+        }
+        return calendar.date(byAdding: .day, value: -daysFromMonday, to: dayStart)
+    }
+
     private static func validateWindow(
         _ window: ScheduleWindow,
         path: String,

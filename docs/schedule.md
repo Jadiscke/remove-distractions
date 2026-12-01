@@ -74,11 +74,9 @@ These rules apply to an otherwise valid document.
 
 The path is a JSON pointer to the second entry.
 
-## How hard unlock attaches later
+## How hard unlock attaches
 
-Do not add unlock methods to this schema. Keep "when" here. Put "how to escape" in a sibling document.
-
-A sketch of a future hard-unlock document (not implemented):
+Do not add unlock methods to this schema. Keep "when" here. Put "how to escape" in the sibling hard-unlock document (`docs/hard-unlock.md`).
 
 ```json
 {
@@ -90,7 +88,11 @@ A sketch of a future hard-unlock document (not implemented):
 
 - `scheduleId` equals this file's `id`.
 
-Because later documents point at ids, one schedule can sit under several unlock rules without copying windows.
+Because unlock documents point at ids, one schedule can sit under several unlock rules without copying windows. v1 still ships one policy per schedule in the example set.
+
+## Overlapping schedules
+
+v1 forbids two schedules from covering the same instant. `findScheduleOverlaps` in `src/parse-schedule.mjs` (and `ScheduleValidation.findOverlaps` in Swift) reports overlapping pairs over a representative week. Platforms should reject an overlapping set before treating more than one schedule as active.
 
 ## Parser
 
@@ -112,4 +114,4 @@ When a field has the wrong shape, `parseSchedule` returns those errors and skips
 
 ## Out of scope for v1
 
-The schema does not cover one-off calendar dates, exceptions, per-window target overrides, an `enabled` flag, sync timestamps, or hard unlock. Add those in a later `schemaVersion` or a sibling document if a platform needs them.
+The schema does not cover one-off calendar dates, exceptions, per-window target overrides, an `enabled` flag, or sync timestamps. Hard unlock lives in the sibling document. Add the rest in a later `schemaVersion` if a platform needs them.

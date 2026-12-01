@@ -2,13 +2,15 @@
   "name": "remove-distractions-blocklist",
   "private": true,
   "version": "0.1.0",
-  "description": "Shared blocklist and schedule documents for apps, web targets, and recurring windows.",
+  "description": "Shared blocklist, schedule, and hard-unlock documents for apps, web targets, and friction policies.",
   "type": "module",
   "exports": {
     ".": "./src/parse-blocklist.mjs",
     "./schedule": "./src/parse-schedule.mjs",
+    "./hard-unlock": "./src/parse-hard-unlock.mjs",
     "./schema.json": "./schema/blocklist.schema.json",
-    "./schedule.schema.json": "./schema/schedule.schema.json"
+    "./schedule.schema.json": "./schema/schedule.schema.json",
+    "./hard-unlock.schema.json": "./schema/hard-unlock.schema.json"
   },
   "scripts": {
     "test": "node --test"

@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "id": "weekday-focus-unlock",
+  "name": "Weekday Focus unlock",
+  "scheduleId": "weekday-focus",
+  "challenges": [
+    {
+      "kind": "delay",
+      "seconds": 60
+    },
+    {
+      "kind": "typing",
+      "phrase": "I am choosing to open {app} instead of staying focused on {objective}."
+    }
+  ],
+  "grace": {
+    "seconds": 900
+  },
+  "allowUnlockAllTargets": true
+}

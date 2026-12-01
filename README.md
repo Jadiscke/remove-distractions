@@ -15,13 +15,13 @@ When a focus block is active, the easy escape hatch (just reopen the app or site
 
 ## Status
 
-**Early.** Shared blocklist/schedule JSON + Node parsers are in place. Swift packages cover models and an iCloud Drive sync shell. Mac/iOS SwiftUI apps wire daily + manual sync (no real blocking or hard unlock yet).
+**Early.** Shared blocklist/schedule/hard-unlock JSON + Node parsers are in place. Swift packages cover models and an iCloud Drive sync shell. Mac/iOS SwiftUI apps wire daily + manual sync (blocking and unlock UI still later).
 
 Stack decisions (Mac Developer ID first, local iOS sideload for free testing, Family Controls OK to request, iCloud Drive sync): see Project store `docs/stack-choice.md` when working in the Cursor Project, [`docs/local-testing.md`](docs/local-testing.md) for local runs, and [`docs/sync.md`](docs/sync.md) for sync layout.
 
 ## Shared documents
 
-Each document is one JSON file that both platforms can store. Schedules cite a blocklist by id. Hard unlock stays in a later sibling document and attaches by schedule id.
+Each document is one JSON file that both platforms can store. Schedules cite a blocklist by id. Hard unlock cites a schedule by id.
 
 ### Blocklist
 
@@ -44,6 +44,17 @@ Targets are a closed union: `kind: "app"` with `bundleIds.ios` / `bundleIds.maco
 | Parser | [`src/parse-schedule.mjs`](src/parse-schedule.mjs) |
 
 A schedule cites `blocklistId` and `targetIds`, sets one IANA `timeZone`, and lists recurring `windows` with `daysOfWeek`, `start`, and `end`.
+
+### Hard unlock
+
+| Piece | Path |
+| --- | --- |
+| Schema | [`schema/hard-unlock.schema.json`](schema/hard-unlock.schema.json) |
+| Example | [`examples/weekday-focus.hard-unlock.json`](examples/weekday-focus.hard-unlock.json) |
+| Reference | [`docs/hard-unlock.md`](docs/hard-unlock.md) |
+| Parser | [`src/parse-hard-unlock.mjs`](src/parse-hard-unlock.mjs) |
+
+A policy cites `scheduleId`, lists ordered `challenges` (v1: delay then typing; steps allowed for iOS), and sets `grace.seconds`. Missing policies fall back to built-in defaults. Overlapping schedules are rejected by `findScheduleOverlaps`.
 
 From the repository root, with Node.js 20.10 or newer:
 
